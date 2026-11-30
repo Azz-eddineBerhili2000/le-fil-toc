@@ -15,7 +15,7 @@
 html,body{height:100%}
 body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink);background:#E9DCC4;overflow:hidden}
 /* desktop: phone frame */
-.stage{min-height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding:24px}
+.stage{height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding:24px}
 .aside{max-width:330px}
 .aside h1{font-size:44px;letter-spacing:-.03em;line-height:1}
 .aside h1 em{font-style:normal;color:var(--red)}
@@ -33,7 +33,7 @@ body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;c
   .screen{width:100vw;height:100dvh;border-radius:0}
   .view{padding-top:env(safe-area-inset-top)}
 }
-@media (max-height:900px) and (min-width:821px){.phone{transform:scale(.86);transform-origin:center}}
+
 .status{height:54px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0 40px;font-weight:600;font-size:16px;position:relative;z-index:40}
 .dark .status{color:var(--cream)}
 .views{position:absolute;inset:0}
@@ -294,6 +294,8 @@ function stopB(){clearTimeout(bT);clearInterval(bC);clearInterval(tm);const o=$(
 function finishB(){stopB();st.ex++;go('home');setTimeout(()=>toast('Exercice terminé, bravo'),300)}
 $('#bdone').onclick=finishB;$('#bclose').onclick=()=>go('home');
 spark();
+function fit(){const p=$('.phone');if(innerWidth>820){const k=Math.min(1,(innerHeight-24)/868);p.style.transform=`scale(${k})`;p.style.margin=`${-(868*(1-k))/2}px ${-(414*(1-k))/2}px`}else{p.style.transform='';p.style.margin=''}}
+addEventListener('resize',fit);fit();
 </script>
 </body>
 </html>
