@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Fil · film publicitaire</title>
+<meta name="description" content="Film publicitaire de Le Fil, application de suivi des TOC. Projet MBA1 ISTEC.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#F4EADA;color:#2B2622;font-family:Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px}
+.top{width:min(1100px,100%);display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;font-weight:800}
+h1 span{color:#D4461F}
+.top a{color:#D4461F;font-weight:700;text-decoration:none;font-size:15px}
+video{width:min(1100px,100%);aspect-ratio:16/9;background:#2B2622;border-radius:18px;box-shadow:0 30px 60px -30px rgba(43,38,34,.5)}
+p{margin-top:16px;color:#7A6B5D;font-size:13px;text-align:center;line-height:1.6}
+</style></head><body>
+<div class="top"><h1>Le Fil, <span>le film.</span></h1><a href="../maquette/">Essayer la maquette →</a></div>
+<video id="v" controls playsinline poster="poster.jpg"></video>
+<p>Projet MBA1 ISTEC, Séminaire Lancement de produit.<br>Aya Rochdi · Nesrine Saoud · Flora Nepidimbaye Namia · Mohamed Hatim · Azz-eddine Berhili · Oualid Dachraoui</p>
+<script src="../hls.light.min.js"></script>
+<script>
+const v=document.getElementById('v'),src='v/film.m3u8';
+if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=src;
+else if(window.Hls&&Hls.isSupported()){const h=new Hls();h.loadSource(src);h.attachMedia(v)}
+</script>
+</body></html>
