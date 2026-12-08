@@ -152,9 +152,9 @@ textarea{width:100%;border:0;background:var(--card);border-radius:22px;padding:1
 <!-- WEEK -->
 <section class="view" id="v-week"><div class="pad" style="padding-top:58px">
   <span class="tap" data-go="home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B2622" stroke-width="2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></span>
-  <h1 class="t" style="margin-top:12px">Ma semaine</h1><p class="muted" style="font-size:15px;margin-top:6px">Du 24 au 30 novembre</p>
+  <h1 class="t" style="margin-top:12px">Ma semaine</h1><p class="muted" style="font-size:15px;margin-top:6px" class="wkr" id="wkr">Les 7 derniers jours</p>
   <div class="card" style="margin-top:18px"><div class="row"><h2>Intensité moyenne</h2><div class="sp"></div><span style="font-size:13px;font-weight:650;color:var(--green);background:#E3F0E7;padding:4px 10px;border-radius:10px">En baisse</span></div><div class="bars" id="bars"></div></div>
-  <div class="card" style="margin-top:12px"><h2>Situations les plus fréquentes</h2><div id="sits"></div></div>
+  <div class="card" style="margin-top:12px"><h2>Situations les plus fréquentes</h2><div id="sits"></div></div><div class="card" style="margin-top:12px"><h2>Mes moments</h2><div class="muted" style="font-size:12.5px;margin-top:2px">Vous pouvez supprimer une note à tout moment.</div><div id="mlist"></div></div>
   <div class="row" style="gap:12px;margin-top:12px">
     <div class="card" style="flex:1"><div class="muted" style="font-size:13px">Moments notés</div><div style="font-size:30px;font-weight:750;margin-top:4px" id="cnt2">9</div></div>
     <div class="card" style="flex:1"><div class="muted" style="font-size:13px">Exercices faits</div><div style="font-size:30px;font-weight:750;margin-top:4px" id="ex">4</div></div></div>
@@ -167,7 +167,7 @@ textarea{width:100%;border:0;background:var(--card);border-radius:22px;padding:1
   <h1 class="t" style="margin-top:12px">Préparer ma séance</h1><p class="muted" style="font-size:15px;margin-top:6px">Vous choisissez ce que vous partagez.</p>
   <div class="card tap" style="margin-top:18px;display:flex;gap:14px;align-items:center" id="prevbtn">
     <div style="width:58px;height:74px;border-radius:8px;background:#fff;border:1.5px solid var(--beige);padding:8px 7px"><div style="height:5px;width:70%;background:var(--red);border-radius:2px"></div><div style="height:3px;background:var(--beige);margin-top:5px"></div><div style="height:3px;background:var(--beige);margin-top:5px;width:85%"></div><div style="height:3px;background:var(--beige);margin-top:5px"></div><div style="height:3px;background:var(--beige);margin-top:5px;width:60%"></div><div style="height:3px;background:var(--beige);margin-top:5px;width:90%"></div></div>
-    <div style="flex:1"><div style="font-weight:650;font-size:15px">Synthèse du 24 au 30 nov.</div><div class="muted" style="font-size:13px;margin-top:3px">PDF, 1 page</div><div style="font-size:13px;margin-top:6px;color:var(--red);font-weight:600">Aperçu</div></div></div>
+    <div style="flex:1"><div style="font-weight:650;font-size:15px" class="wks">Synthèse des 7 derniers jours</div><div class="muted" style="font-size:13px;margin-top:3px">PDF, 1 page</div><div style="font-size:13px;margin-top:6px;color:var(--red);font-weight:600">Aperçu</div></div></div>
   <div class="card" style="margin-top:12px;padding-top:4px;padding-bottom:4px" id="toggles"></div>
   <div class="card" style="margin-top:12px;display:flex;gap:12px;align-items:center">
     <div style="width:40px;height:40px;border-radius:50%;background:#E3F0E7;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--green)">L</div>
@@ -208,11 +208,11 @@ textarea{width:100%;border:0;background:var(--card);border-radius:22px;padding:1
     <div class="row" style="padding:13px 0"><div style="flex:1"><div style="font-weight:600;font-size:15px">Mode discret</div><div class="muted" style="font-size:13px">Icône neutre, notifications masquées</div></div><div class="toggle"></div></div><div class="sep"></div>
     <div class="row" style="padding:13px 0"><div style="flex:1"><div style="font-weight:600;font-size:15px">Code d’accès</div><div class="muted" style="font-size:13px">Face ID à l’ouverture</div></div><div class="toggle"></div></div><div class="sep"></div>
     <div class="row" style="padding:13px 0"><div style="flex:1"><div style="font-weight:600;font-size:15px">Rappel du soir</div><div class="muted" style="font-size:13px">Désactivé par défaut</div></div><div class="toggle off"></div></div><div class="sep"></div>
-    <div class="row" style="padding:13px 0"><div style="flex:1"><div style="font-weight:600;font-size:15px">Thérapeute lié</div><div class="muted" style="font-size:13px">Mme Laurent, psychologue</div></div><span class="muted" style="font-size:14px">Gérer</span></div></div>
+    <div class="row" style="padding:13px 0"><div style="flex:1"><div style="font-weight:600;font-size:15px">Thérapeute lié</div><div class="muted" style="font-size:13px">Mme Laurent, psychologue</div></div><span class="muted tap" style="font-size:14px" onclick="sheet(`<h1 class=t style=font-size:24px>Thérapeute lié</h1><p class=muted style=font-size:15px;margin-top:8px;line-height:1.45>Mme Laurent reçoit seulement les synthèses que vous partagez. Vous pouvez retirer son accès à tout moment.</p><div class=row style=gap:12px;margin-top:22px><button class='btn ghost' onclick=closeSheet()>Fermer</button><button class='btn dark' onclick='closeSheet();toast(&quot;Accès de Mme Laurent retiré&quot;)'>Retirer l’accès</button></div>`)">Gérer</span></div></div>
   <div class="card" style="margin-top:12px">
     <h2>Confidentialité</h2>
     <p style="font-size:14px;line-height:1.5;color:var(--mid);margin-top:8px">Vos données sont chiffrées et hébergées en France. Rien n’est partagé sans votre accord. Vous pouvez tout exporter ou tout supprimer à tout moment.</p>
-    <div class="row" style="gap:10px;margin-top:14px"><button class="btn ghost" style="height:46px;font-size:15px">Exporter</button><button class="btn ghost" style="height:46px;font-size:15px;color:var(--red)">Tout supprimer</button></div></div>
+    <div class="row" style="gap:10px;margin-top:14px"><button class="btn ghost" style="height:46px;font-size:15px" onclick="toast('Export prêt, un fichier PDF de vos notes')">Exporter</button><button class="btn ghost" style="height:46px;font-size:15px;color:var(--red)" onclick="sheet(`<h1 class=t style=font-size:24px>Tout supprimer ?</h1><p class=muted style=font-size:15px;margin-top:8px;line-height:1.45>Toutes vos notes et vos synthèses seront effacées définitivement.</p><div class=row style=gap:12px;margin-top:22px><button class='btn ghost' onclick=closeSheet()>Annuler</button><button class=btn onclick='closeSheet();toast(&quot;Démonstration, rien n’a été supprimé&quot;)'>Supprimer</button></div>`)">Tout supprimer</button></div></div>
   <div class="card" style="margin-top:12px;background:#F3E3D9">
     <h2>Le Fil ne remplace pas un soin</h2>
     <p style="font-size:14px;line-height:1.5;color:var(--mid);margin-top:8px">En cas de détresse, appelez le 3114, numéro national de prévention du suicide, gratuit et ouvert 24 h sur 24.</p></div>
@@ -234,7 +234,12 @@ textarea{width:100%;border:0;background:var(--card);border-radius:22px;padding:1
 </div>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const DAYS=['L','M','M','J','V','S','D'];
+const _L=['D','L','M','M','J','V','S'],_M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const _t=new Date(),_d0=new Date(_t.getTime()-6*864e5);
+const DAYS=[...Array(7)].map((_,i)=>_L[new Date(_d0.getTime()+i*864e5).getDay()]);
+const _f=d=>d.getDate()+' '+_M[d.getMonth()];
+const WKS='du '+_f(_d0)+' au '+_f(_t);
+document.addEventListener('DOMContentLoaded',()=>{});
 const st={vals:[6,7,5,8,4,3,3],count:9,ex:4,sits:{'Au travail':4,'En quittant la maison':3,'Dans les transports':1,'À la maison':1},
   share:{a:true,b:true,c:false}};
 // home date
@@ -244,7 +249,10 @@ function spark(){const v=st.vals,w=330,h=74,n=v.length,xs=v.map((_,i)=>i*w/(n-1)
   $('#spark').innerHTML=`<svg width="100%" height="${h}" viewBox="-6 -6 ${w+12} ${h+8}" preserveAspectRatio="none" style="overflow:visible"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4461F" stop-opacity=".18"/><stop offset="1" stop-color="#D4461F" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w},${h} L0,${h}Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="#D4461F" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>${xs.map((x,i)=>`<circle cx="${x}" cy="${ys[i]}" r="${i==n-1?4.5:3}" fill="${i==n-1?'#D4461F':'#fff'}" stroke="#D4461F" stroke-width="2"/>`).join('')}</svg>`;
   $('#sparkdays').innerHTML=DAYS.map(d=>`<span class="muted" style="font-size:12px;width:16px;text-align:center">${d}</span>`).join('');
   $('#cnt').textContent=$('#cnt2').textContent=st.count;$('#ex').textContent=st.ex}
-function week(){const mx=Math.max(...st.vals);
+let MOM=[{w:'Au travail',a:'Vérifier',i:6,j:0},{w:'En quittant la maison',a:'Vérifier',i:7,j:1},{w:'Au travail',a:'Recommencer',i:5,j:2}];
+function mlist(){$('#mlist').innerHTML=MOM.length?MOM.map((m,k)=>`<div class="row" style="padding:10px 0;border-top:1px solid var(--beige)"><div style="flex:1"><div style="font-weight:600;font-size:14px">${m.w}${m.a?', '+m.a.toLowerCase():''}</div><div class="muted" style="font-size:12.5px">${m.j===0?'Aujourd’hui':m.j===1?'Hier':'Il y a '+m.j+' jours'} · intensité ${m.i}/10</div></div><span class="tap" data-del="${k}" style="color:var(--red);font-size:13px;font-weight:600;padding:6px">Supprimer</span></div>`).join(''):'<div class="muted" style="font-size:13px;margin-top:10px">Aucune note pour le moment.</div>';
+ $$('#mlist [data-del]').forEach(x=>x.onclick=()=>{MOM.splice(+x.dataset.del,1);st.count=Math.max(0,st.count-1);$('#cnt2').textContent=st.count;mlist();toast('Note supprimée')})}
+function week(){mlist();const mx=Math.max(...st.vals);
   $('#bars').innerHTML=st.vals.map((v,i)=>`<div><div style="height:96px;display:flex;align-items:flex-end"><div class="b ${v==mx?'hi':''}" style="height:${v*9.6}px"></div></div><span class="muted" style="font-size:12px">${DAYS[i]}</span></div>`).join('');
   const e=Object.entries(st.sits).sort((a,b)=>b[1]-a[1]).slice(0,3),m=e[0][1];
   $('#sits').innerHTML=e.map(([k,n],i)=>`<div style="margin-top:12px"><div class="row" style="font-size:14px"><span style="font-weight:600">${k}</span><div class="sp"></div><span class="muted">${n} fois</span></div><div class="hb"><i style="width:${n/m*100}%;background:${i?'#5B4630':'#D4461F'}"></i></div></div>`).join('')}
@@ -286,12 +294,12 @@ function renderStep(){const S=STEPS[step];$('#stepl').textContent=`Étape ${step
   $('#next').textContent=step===3?'Enregistrer':'Suivant'}
 $('#next').onclick=()=>{if(step<3){step++;renderStep()}else save()};
 $('#skip').onclick=()=>{if(step<3){step++;renderStep()}else save()};
-function save(){st.count++;st.vals[6]=Math.round((st.vals[6]+ans.range)/2);if(ans.one)st.sits[ans.one]=(st.sits[ans.one]||0)+1;
-  go('home');setTimeout(()=>sheet(`<div style="width:56px;height:56px;border-radius:50%;background:#E3F0E7;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3E8E5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h1 class="t" style="font-size:24px;margin-top:16px">C’est noté.</h1><p class="muted" style="font-size:15px;margin-top:8px;line-height:1.45">Vous avez pris le temps de l’écrire, c’est déjà un pas. Voulez-vous faire une pause respiration ?</p><div class="row" style="gap:12px;margin-top:22px"><button class="btn ghost" onclick="closeSheet()">Plus tard</button><button class="btn" onclick="closeSheet();go('breathe')">Respirer</button></div>`),250)}
+function save(){st.count++;MOM.unshift({w:ans.one||'Ailleurs',a:ans.many[0]||'',i:ans.range,j:0});st.vals[6]=Math.round((st.vals[6]+ans.range)/2);if(ans.one)st.sits[ans.one]=(st.sits[ans.one]||0)+1;
+  go('home');setTimeout(()=>sheet(`<div style="width:56px;height:56px;border-radius:50%;background:#E3F0E7;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3E8E5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h1 class="t" style="font-size:24px;margin-top:16px">C’est noté.</h1><p class="muted" style="font-size:15px;margin-top:8px;line-height:1.45">Si vous le souhaitez, vous pouvez faire une pause respiration de deux minutes.</p><div class="row" style="gap:12px;margin-top:22px"><button class="btn ghost" onclick="closeSheet()">Plus tard</button><button class="btn" onclick="closeSheet();go('breathe')">Respirer</button></div>`),250)}
 // ---- share
 $('#sharebtn').onclick=()=>{const n=Object.values(st.share).filter(Boolean).length;if(!n){toast('Choisissez au moins une rubrique');return}
   sheet(`<h1 class="t" style="font-size:24px">Partager avec Mme Laurent ?</h1><p class="muted" style="font-size:15px;margin-top:8px;line-height:1.45">Elle recevra une synthèse d’une page avec ${n} rubrique${n>1?'s':''}. Vous pourrez retirer l’accès à tout moment.</p><div class="row" style="gap:12px;margin-top:22px"><button class="btn ghost" onclick="closeSheet()">Annuler</button><button class="btn dark" onclick="closeSheet();toast('Synthèse partagée avec Mme Laurent');setTimeout(()=>go('home'),900)">Partager</button></div>`)};
-$('#prevbtn').onclick=()=>sheet(`<div class="row"><h2>Synthèse du 24 au 30 nov.</h2><div class="sp"></div><span class="tap" onclick="closeSheet()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2622" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></div>
+$('#prevbtn').onclick=()=>sheet(`<div class="row"><h2>Synthèse ${WKS}</h2><div class="sp"></div><span class="tap" onclick="closeSheet()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2622" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></div>
 <div style="margin-top:14px;border:1.5px solid var(--beige);border-radius:14px;padding:16px;font-size:13px;line-height:1.5">
 ${st.share.a?`<b>Intensité</b><br>Moyenne ${(st.vals.reduce((a,b)=>a+b)/7).toFixed(1).replace('.',',')} / 10, pic jeudi, en baisse depuis.<br><br>`:''}
 ${st.share.b?`<b>Situations fréquentes</b><br>${Object.entries(st.sits).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,n])=>k+' ('+n+')').join(', ')}.<br><br>`:''}
@@ -306,7 +314,12 @@ function path(){ $('#pp').textContent=pdone+' / 5'; $('#pbar').style.width=pdone
    const b=st==='done'?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>':i+1;
    return `<div style="display:flex;gap:14px;align-items:center;background:${bg};border-radius:20px;padding:14px 16px;margin-top:10px;box-shadow:0 8px 20px -14px rgba(91,70,48,.35);opacity:${st==='lock'?.65:1}"><div style="width:34px;height:34px;border-radius:50%;background:${col};color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">${b}</div><div style="flex:1"><div style="font-weight:650;font-size:15px;color:${tc};line-height:1.3">${t}</div><div style="font-size:12.5px;margin-top:3px;color:${st==='now'?'var(--sand)':'var(--taupe)'}">${st==='done'?'Réussi':st==='now'?'En cours':'Après validation'} · anxiété prévue ${l}/10</div></div></div>`}).join('');
   $('#pgo').style.display=pdone<5?'flex':'none'}
-$('#pgo').onclick=()=>sheet(`<h1 class="t" style="font-size:24px">${PST[pdone][0]}</h1><p class="muted" style="font-size:15px;margin-top:10px;line-height:1.5">Faites l’exercice, puis notez votre anxiété au début et à la fin. Elle monte, puis elle redescend d’elle-même. Vous pouvez arrêter quand vous voulez.</p><div class="row" style="gap:12px;margin-top:22px"><button class="btn ghost" onclick="closeSheet()">Plus tard</button><button class="btn" onclick="closeSheet();pdone=Math.min(5,pdone+1);path();toast('Étape validée, bravo')">C’est fait</button></div>`);
+$('#pgo').onclick=()=>{sheet(`<h1 class="t" style="font-size:22px">${PST[pdone][0]}</h1><p class="muted" style="font-size:14px;margin-top:8px;line-height:1.45">Notez votre anxiété au début et à la fin. Elle monte, puis elle redescend d’elle-même. Vous pouvez arrêter quand vous voulez.</p>
+<div style="margin-top:16px;font-weight:600;font-size:14px">Au début <span id="av1" style="color:var(--red)">7 / 10</span></div><input type="range" min="0" max="10" value="7" id="a1" style="margin-top:10px;--p:70%">
+<div style="margin-top:16px;font-weight:600;font-size:14px">À la fin <span id="av2" style="color:var(--green)">4 / 10</span></div><input type="range" min="0" max="10" value="4" id="a2" style="margin-top:10px;--p:40%">
+<div class="row" style="gap:12px;margin-top:20px"><button class="btn ghost" onclick="closeSheet()">Plus tard</button><button class="btn" id="pok">C’est fait</button></div>`);
+ ['a1','a2'].forEach((k,i)=>{const r=$('#'+k);r.oninput=()=>{r.style.setProperty('--p',r.value*10+'%');$('#av'+(i+1)).textContent=r.value+' / 10'}});
+ $('#pok').onclick=()=>{const a=$('#a1').value,b=$('#a2').value;closeSheet();pdone=Math.min(5,pdone+1);path();toast(`Étape validée, anxiété de ${a} à ${b}`)}};
 // ---- breathe
 let bT=null,bC=null,tm=null,left=120;
 const PH=[['Inspirez doucement',4,1],['Retenez',2,1],['Expirez lentement',6,.55]];
@@ -320,7 +333,7 @@ function startB(){stopB();left=120;$('#timer').textContent='2:00';let p=0;
 function stopB(){clearTimeout(bT);clearInterval(bC);clearInterval(tm);const o=$('#orb');o.style.transitionDuration='0s';o.style.transform='scale(.55)'}
 function finishB(){stopB();st.ex++;go('home');setTimeout(()=>toast('Exercice terminé, bravo'),300)}
 $('#bdone').onclick=finishB;$('#bclose').onclick=()=>go('home');
-spark();
+spark();$('#wkr').textContent=WKS.charAt(0).toUpperCase()+WKS.slice(1);$('.wks').textContent='Synthèse '+WKS;
 function fit(){const p=$('.phone');if(innerWidth>820){const k=Math.min(1,(innerHeight-24)/868);p.style.transform=`scale(${k})`;p.style.margin=`${-(868*(1-k))/2}px ${-(414*(1-k))/2}px`}else{p.style.transform='';p.style.margin=''}}
 addEventListener('resize',fit);fit();
 </script>
